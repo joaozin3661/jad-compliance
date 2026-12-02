@@ -1,0 +1,40 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { TABELAS } from '../data/tabelas-2026.ts';
+
+const limite = TABELAS.mei.limiteAnual.toLocaleString('pt-BR');
+const dasMenor = TABELAS.mei.dasComercio.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+---
+<ServicePage
+  titulo="Migrar para MEI"
+  lead="Atendemos quem quer se formalizar como MEI e também quem precisa sair dessa categoria e migrar para outro regime."
+  description="Formalização como MEI ou migração para outro regime, com orientação da JAD Compliance."
+  fatos={[
+    { rotulo: 'Quero virar MEI', valor: 'Atendemos' },
+    { rotulo: 'Preciso sair do MEI', valor: 'Atendemos' },
+    { rotulo: 'Limite de faturamento', valor: `R$ ${limite} por ano` },
+  ]}
+  blocos={[
+    {
+      titulo: 'Quero me formalizar como MEI',
+      texto:
+        `O MEI paga um valor mensal fixo (DAS), a partir de R$ ${dasMenor} em ${TABELAS.ano}, e tem direito a CNPJ, emissão de nota fiscal e cobertura previdenciária. Nem toda atividade pode ser MEI, então avaliamos a sua antes de abrir.`,
+    },
+    {
+      titulo: 'Preciso sair do MEI',
+      texto: 'Alguns sinais de que é hora de migrar:',
+      itens: [
+        `O faturamento passou do limite de R$ ${limite} por ano.`,
+        'A atividade exercida não é permitida para MEI.',
+        'Você quer ter sócio ou contratar além do que o MEI permite.',
+        'Seus clientes pedem uma estrutura empresarial diferente.',
+      ],
+    },
+    {
+      titulo: 'Calcule antes de decidir',
+      texto:
+        'Na calculadora CLT x PJ você compara quanto sobra no bolso como MEI, no Simples Nacional ou como CLT.',
+    },
+  ]}
+  mensagem="Olá! Tenho dúvidas sobre MEI: quero me formalizar ou preciso migrar para outro regime."
+/>

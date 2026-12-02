@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Cores oficiais do ID Visual da JAD: #0e0339, #04c3f4, #1a97c1, #0ab7e6, #eeece3 */
+@theme {
+  --color-navy-950: #0e0339;
+  --color-navy-900: #190c55;
+  --color-navy-800: #241a6b;
+  --color-brand-300: #0ab7e6;
+  --color-brand-400: #04c3f4;
+  --color-brand-500: #1a97c1;
+  --color-brand-700: #087399; /* versão mais escura do azul da marca, para texto sobre fundo claro */
+  --color-cream: #eeece3;
+  --color-ice: #f6f5f0; /* tom mais claro do creme, para fundos de seção */
+  --color-silver: #dcdacf;
+
+  --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-sans: "Assistant", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-navy-950 antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+}

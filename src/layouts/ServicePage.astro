@@ -1,0 +1,69 @@
+---
+import Layout from './Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+interface Bloco {
+  titulo: string;
+  texto?: string;
+  itens?: string[];
+}
+interface Props {
+  titulo: string;
+  eyebrow?: string;
+  lead: string;
+  description: string;
+  fatos?: { rotulo: string; valor: string }[];
+  blocos: Bloco[];
+  valores?: string;
+  mensagem: string;
+}
+
+const { titulo, eyebrow = 'Serviços', lead, description, fatos = [], blocos, valores, mensagem } = Astro.props;
+---
+<Layout title={`${titulo} | JAD Compliance`} description={description}>
+  <PageHero eyebrow={eyebrow} title={titulo} lead={lead} />
+
+  {fatos.length > 0 && (
+    <section class="border-b border-silver bg-ice">
+      <div class="mx-auto grid max-w-6xl gap-4 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+        {fatos.map((f) => (
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-700">{f.rotulo}</p>
+            <p class="mt-1 font-semibold">{f.valor}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="py-16">
+    <div class="mx-auto max-w-3xl space-y-12 px-4 sm:px-6">
+      {blocos.map((b) => (
+        <article>
+          <h2 class="text-2xl font-semibold">{b.titulo}</h2>
+          {b.texto && <p class="mt-4 leading-relaxed text-navy-950/80">{b.texto}</p>}
+          {b.itens && (
+            <ul class="mt-4 space-y-3">
+              {b.itens.map((i) => (
+                <li class="flex gap-3 leading-relaxed text-navy-950/80">
+                  <svg class="mt-1 h-5 w-5 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>
+                  {i}
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))}
+
+      {valores && (
+        <article class="rounded-2xl bg-cream p-6">
+          <h2 class="text-xl font-semibold">Valores</h2>
+          <p class="mt-3 leading-relaxed text-navy-950/80">{valores}</p>
+        </article>
+      )}
+    </div>
+  </section>
+
+  <CtaBand message={mensagem} />
+</Layout>

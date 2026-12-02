@@ -1,0 +1,26 @@
+---
+import { wa } from '../data/site';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+  message: string;
+  button?: string;
+}
+const {
+  title = 'Vamos conversar sobre o seu caso?',
+  text = 'Fale com a JAD Compliance e receba orientação para o seu negócio.',
+  message,
+  button = 'Chamar no WhatsApp',
+} = Astro.props;
+---
+<section class="bg-gradient-to-br from-navy-950 to-navy-800 py-16 text-center text-white">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <h2 class="text-2xl font-semibold sm:text-3xl">{title}</h2>
+    <p class="mt-4 text-white/80">{text}</p>
+    <a href={wa(message)} target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-400 px-8 py-4 font-semibold text-navy-950 transition hover:bg-white">
+      <WhatsAppIcon class="h-5 w-5" /> {button}
+    </a>
+  </div>
+</section>

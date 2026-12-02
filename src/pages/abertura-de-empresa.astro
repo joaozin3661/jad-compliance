@@ -1,0 +1,37 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+---
+<ServicePage
+  titulo="Abertura de empresa"
+  lead="Cuidamos do processo para você abrir o seu CNPJ com o enquadramento certo, seja MEI, ME, EPP ou sociedade."
+  description="Abertura de empresa com a JAD Compliance: MEI, ME, EPP e sociedades."
+  fatos={[
+    { rotulo: 'Tipos atendidos', valor: 'MEI, ME, EPP e sociedades' },
+    { rotulo: 'Atendimento', valor: 'Digital, com apoio de um contador' },
+  ]}
+  blocos={[
+    {
+      titulo: 'O que costuma envolver',
+      texto:
+        'As etapas variam conforme o tipo de empresa e a atividade, mas em geral o processo passa por:',
+      itens: [
+        'Definir o tipo de empresa e o regime tributário mais adequado.',
+        'Consultar a viabilidade do nome e do endereço.',
+        'Registrar a empresa e obter o CNPJ.',
+        'Providenciar as inscrições e licenças exigidas pela atividade.',
+        'Organizar a rotina contábil e fiscal desde o primeiro mês.',
+      ],
+    },
+    {
+      titulo: 'Prazos e documentos',
+      texto:
+        'Os documentos necessários e o prazo dependem da atividade e do município. Informamos tudo no atendimento, depois de entender o seu caso.',
+    },
+    {
+      titulo: 'Ainda não tem endereço?',
+      texto:
+        'Veja o nosso serviço de endereço fiscal, disponível em Fortaleza e Teresina.',
+    },
+  ]}
+  mensagem="Olá! Quero abrir uma empresa e gostaria de orientação da JAD Compliance."
+/>

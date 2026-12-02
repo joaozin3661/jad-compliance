@@ -1,0 +1,29 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+---
+<ServicePage
+  titulo="Certificado Digital"
+  lead="Emitimos o seu e-CPF ou e-CNPJ de forma online, para você assinar documentos e acessar serviços do governo com segurança."
+  description="Emissão online de certificado digital e-CPF e e-CNPJ pela JAD Compliance."
+  fatos={[
+    { rotulo: 'Emitido pela JAD', valor: 'Sim, serviço próprio' },
+    { rotulo: 'Tipos', valor: 'e-CPF e e-CNPJ' },
+    { rotulo: 'Emissão', valor: '100% online' },
+  ]}
+  blocos={[
+    {
+      titulo: 'Qual certificado você precisa?',
+      itens: [
+        'e-CPF: identifica você como pessoa física. Serve para acessar serviços da Receita Federal e assinar documentos digitalmente.',
+        'e-CNPJ: identifica a sua empresa. Serve para obrigações fiscais, acesso a serviços do governo em nome da empresa e assinatura de documentos empresariais.',
+      ],
+    },
+    {
+      titulo: 'Como solicitar',
+      texto:
+        'Chame a gente no WhatsApp, diga qual certificado você precisa e receba as orientações para a emissão online.',
+    },
+  ]}
+  valores="Os valores e as validades disponíveis são informados no atendimento. Chame no WhatsApp para receber as opções."
+  mensagem="Olá! Gostaria de emitir um certificado digital. Quais as opções de e-CPF e e-CNPJ?"
+/>

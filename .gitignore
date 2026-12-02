@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+
+# Fora do repositório
+Imagens-Logo/
+PLANEJAMENTO.md
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db

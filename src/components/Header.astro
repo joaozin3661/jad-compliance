@@ -1,0 +1,104 @@
+---
+import { nav, wa, SITE } from '../data/site';
+import Logo from './Logo.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const cta = wa('Olá! Vim pelo site da JAD Compliance e gostaria de falar com um contador.');
+---
+<header class="sticky top-0 z-40 bg-navy-950/95 text-white shadow-lg shadow-navy-950/20 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <a href="/" aria-label={`${SITE.name} - início`}><Logo class="h-14 w-auto sm:h-16" /></a>
+
+    <!-- Menu desktop -->
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
+      {nav.map((item) =>
+        item.children ? (
+          <div class="group relative">
+            <a
+              href={item.href}
+              class="flex items-center gap-1 rounded-md px-3 py-2 text-sm text-white/90 transition hover:text-brand-400"
+            >
+              {item.label}
+              <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
+            </a>
+            <div class="invisible absolute left-0 top-full min-w-64 translate-y-1 rounded-xl bg-white p-2 text-navy-950 opacity-0 shadow-xl ring-1 ring-black/5 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+              {item.children.map((child) => (
+                <a href={child.href} class="block rounded-lg px-3 py-2 text-sm hover:bg-ice hover:text-brand-700">
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a href={item.href} class="rounded-md px-3 py-2 text-sm text-white/90 transition hover:text-brand-400">
+            {item.label}
+          </a>
+        )
+      )}
+      <a
+        href={cta}
+        target="_blank"
+        rel="noopener"
+        class="ml-3 inline-flex items-center gap-2 rounded-full bg-brand-400 px-5 py-2 text-sm font-semibold text-navy-950 transition hover:bg-white"
+      >
+        <WhatsAppIcon class="h-4 w-4" /> Fale no WhatsApp
+      </a>
+    </nav>
+
+    <!-- Botão menu mobile -->
+    <button
+      id="menu-toggle"
+      class="rounded-md p-2 text-white lg:hidden"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="menu-mobile"
+    >
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+  </div>
+
+  <!-- Menu mobile -->
+  <nav id="menu-mobile" class="hidden border-t border-white/10 bg-navy-950 px-4 pb-5 lg:hidden" aria-label="Principal (mobile)">
+    <ul class="mx-auto max-w-6xl divide-y divide-white/10">
+      {nav.map((item) => (
+        <li>
+          {item.children ? (
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between py-3 text-white/90">
+                {item.label}
+                <svg class="h-3 w-3 transition group-open:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
+              </summary>
+              <ul class="pb-3 pl-3">
+                {item.href !== '#' && (
+                  <li><a href={item.href} class="block py-2 text-sm text-brand-400">Visão geral</a></li>
+                )}
+                {item.children.map((child) => (
+                  <li><a href={child.href} class="block py-2 text-sm text-white/75">{child.label}</a></li>
+                ))}
+              </ul>
+            </details>
+          ) : (
+            <a href={item.href} class="block py-3 text-white/90">{item.label}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+    <a
+      href={cta}
+      target="_blank"
+      rel="noopener"
+      class="mt-4 flex items-center justify-center gap-2 rounded-full bg-brand-400 px-5 py-3 font-semibold text-navy-950"
+    >
+      <WhatsAppIcon class="h-5 w-5" /> Fale no WhatsApp
+    </a>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('menu-mobile');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

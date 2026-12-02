@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'JAD Compliance | Contabilidade estratégica em Fortaleza',
+  description = 'Contabilidade estratégica, compliance e gestão para MEI, pequenas e médias empresas e profissionais liberais. Fale com a JAD Compliance.',
+} = Astro.props;
+
+// Dados estruturados para o Google (negócio local de contabilidade).
+const dadosEstruturados = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  name: SITE.name,
+  legalName: SITE.legalName,
+  slogan: SITE.tagline,
+  taxID: SITE.cnpj,
+  telephone: SITE.whatsappDisplay,
+  email: SITE.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.street,
+    addressLocality: SITE.cityName,
+    addressRegion: SITE.state,
+    postalCode: SITE.zip,
+    addressCountry: 'BR',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '17:00',
+  },
+  sameAs: [SITE.instagram, SITE.linkedin, SITE.linktree],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!SITE.indexar && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#0e0339" />
+    <link rel="icon" href="/logo/icone.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/logo/icone.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />
+  </head>
+  <body>
+    <Header />
+    <main><slot /></main>
+    <Footer />
+    <WhatsAppButton />
+  </body>
+</html>

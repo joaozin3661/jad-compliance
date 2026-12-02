@@ -1,0 +1,100 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { TABELAS } from '../../data/tabelas-2026.ts';
+import { ANEXOS, brl } from '../../data/simples-anexos.ts';
+
+const limite = brl(TABELAS.simples.limiteAnual);
+---
+<Layout
+  title={`Simples Nacional ${TABELAS.ano}: anexos, alíquotas e Fator R | JAD Compliance`}
+  description={`Entenda como funciona o Simples Nacional em ${TABELAS.ano}: limite de faturamento, os 5 anexos, alíquota efetiva e Fator R.`}
+>
+  <PageHero
+    eyebrow="Simples Nacional"
+    title={`Simples Nacional ${TABELAS.ano}`}
+    lead="Entenda como funcionam o regime, os cinco anexos e o Fator R, e descubra onde a sua empresa se encaixa."
+  />
+
+  <section class="py-14">
+    <div class="mx-auto max-w-4xl space-y-14 px-4 sm:px-6">
+      <article>
+        <h2 class="text-2xl font-semibold">O que é o Simples Nacional</h2>
+        <p class="mt-4 leading-relaxed text-navy-950/80">
+          É um regime tributário simplificado para micro e pequenas empresas. Em vez de pagar cada imposto separadamente, a empresa recolhe tudo em uma única guia mensal, o <strong>DAS</strong> (Documento de Arrecadação do Simples Nacional).
+        </p>
+        <ul class="mt-4 space-y-3">
+          {[
+            `O limite de receita bruta é de ${limite} por ano.`,
+            'O valor do DAS depende da atividade (o anexo) e da receita dos últimos 12 meses.',
+            'O MEI tem regras próprias, com um valor fixo mensal.',
+          ].map((t) => (
+            <li class="flex gap-3 leading-relaxed text-navy-950/80">
+              <svg class="mt-1 h-5 w-5 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">Os cinco anexos</h2>
+        <p class="mt-4 leading-relaxed text-navy-950/80">
+          Cada atividade é tributada por uma tabela diferente, chamada anexo. Abra o seu para ver as faixas e calcular a alíquota efetiva.
+        </p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          {ANEXOS.map((a) => (
+            <a href={`/simples-nacional/${a.slug}`} class="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg">
+              <p class="text-xs font-semibold uppercase tracking-widest text-brand-700">Anexo {a.numero}</p>
+              <h3 class="mt-1 text-lg font-semibold group-hover:text-brand-700">{a.atividade}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-navy-950/70">{a.resumo}</p>
+              <span class="mt-4 inline-block text-sm font-semibold text-brand-700">Ver tabela →</span>
+            </a>
+          ))}
+        </div>
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">Alíquota efetiva</h2>
+        <p class="mt-4 leading-relaxed text-navy-950/80">
+          A alíquota da tabela é a nominal. A que realmente incide sobre o faturamento é a efetiva, calculada com a receita dos últimos 12 meses (RBT12):
+        </p>
+        <p class="mt-4 rounded-xl bg-cream p-4 text-center font-semibold">
+          (RBT12 × alíquota nominal − valor a deduzir) ÷ RBT12
+        </p>
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">Fator R</h2>
+        <p class="mt-4 leading-relaxed text-navy-950/80">
+          Algumas atividades de serviços podem pagar pelo Anexo 3 ou pelo Anexo 5, conforme o Fator R: a relação entre a folha de pagamento (incluindo o pró-labore) e a receita dos últimos 12 meses.
+        </p>
+        <ul class="mt-4 space-y-2 leading-relaxed text-navy-950/80">
+          <li><strong>28% ou mais:</strong> a empresa paga pelo Anexo 3, que costuma ter alíquotas menores.</li>
+          <li><strong>Menos de 28%:</strong> a empresa paga pelo Anexo 5.</li>
+        </ul>
+        <p class="mt-4 text-sm leading-relaxed text-navy-950/70">
+          Por isso, o pró-labore pode mudar o imposto. Na <a href="/calculadora-clt-pj" class="font-semibold text-brand-700 underline">calculadora CLT x PJ</a> você vê esse efeito num exemplo.
+        </p>
+      </article>
+
+      <article class="rounded-2xl bg-ice p-6">
+        <h2 class="text-xl font-semibold">Simples Nacional ou MEI?</h2>
+        <p class="mt-3 leading-relaxed text-navy-950/80">
+          O MEI paga um valor fixo mensal, mas tem limite de faturamento menor e restrições de atividade. Veja quando vale a pena <a href="/migrar-para-mei" class="font-semibold text-brand-700 underline">migrar para MEI ou sair dele</a>.
+        </p>
+      </article>
+
+      <p class="text-xs leading-relaxed text-navy-950/60">
+        Conteúdo informativo, baseado na <a class="text-brand-700 underline" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener">Lei Complementar 123/2006</a>. Não substitui a análise de um contador, e as regras podem mudar.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Quer saber qual regime compensa mais para a sua empresa?"
+    text="Um contador da JAD avalia o seu faturamento e a sua atividade."
+    message="Olá! Gostaria de entender qual regime tributário compensa mais para a minha empresa."
+  />
+</Layout>

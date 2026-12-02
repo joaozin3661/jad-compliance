@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE, enderecoCompleto } from '../data/site';
+
+// Os trechos "[a definir]" são destacados de propósito: dependem de decisões da JAD.
+// Antes de publicar de verdade, preencha ou remova cada um e peça revisão jurídica do texto.
+const pendente = 'rounded bg-amber-100 px-1.5 py-0.5 text-sm font-semibold text-amber-900';
+---
+<Layout
+  title="Política de Privacidade | JAD Compliance"
+  description="Saiba como a JAD Compliance trata dados pessoais neste site, conforme a Lei Geral de Proteção de Dados (LGPD)."
+>
+  <PageHero
+    eyebrow="Privacidade"
+    title="Política de Privacidade"
+    lead="Explicamos, de forma simples, quais dados tratamos neste site e como você pode exercer os seus direitos."
+  />
+
+  <section class="py-14">
+    <div class="mx-auto max-w-3xl space-y-10 px-4 leading-relaxed text-navy-950/85 sm:px-6">
+      <p class="text-sm text-navy-950/60">Última atualização: <span class={pendente}>[a definir]</span></p>
+
+      <article>
+        <h2 class="text-2xl font-semibold">1. Quem é o responsável</h2>
+        <p class="mt-3">
+          A <strong>{SITE.name}</strong> (nome empresarial: {SITE.legalName}), CNPJ {SITE.cnpj}, com sede em {enderecoCompleto}.
+          Para falar sobre privacidade e dados pessoais, escreva para <a class="font-semibold text-brand-700 underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+        <p class="mt-3">Encarregado pelo tratamento de dados pessoais: <span class={pendente}>[a definir]</span></p>
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">2. Quais dados tratamos</h2>
+        <ul class="mt-3 list-disc space-y-3 pl-5">
+          <li>
+            <strong>Navegação.</strong> O site não tem cadastro nem formulários e não pede CPF, CNPJ ou outros documentos. A hospedagem registra dados técnicos de acesso, como endereço IP, navegador e data e hora, para o funcionamento e a segurança do site.
+          </li>
+          <li>
+            <strong>Contato.</strong> Os botões do site abrem conversas por WhatsApp, e-mail ou redes sociais. Os dados que você nos enviar por esses canais, como nome, telefone e sua dúvida, são usados para responder e, se for o caso, elaborar uma proposta. Cada plataforma também trata seus dados conforme a própria política.
+          </li>
+          <li>
+            <strong>Calculadoras.</strong> Os cálculos são feitos no seu navegador. Os valores digitados não são enviados para nós nem armazenados.
+          </li>
+          <li>
+            <strong>Fontes de texto.</strong> As fontes do site são carregadas dos servidores do Google, o que pode envolver o envio do seu endereço IP a eles.
+          </li>
+        </ul>
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">3. Cookies</h2>
+        <p class="mt-3">Este site não usa cookies de rastreamento nem ferramentas de análise de visitas.</p>
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">4. Compartilhamento e guarda</h2>
+        <p class="mt-3">
+          Não vendemos dados pessoais. Só os compartilhamos com prestadores necessários ao funcionamento do site e do atendimento (hospedagem e plataformas de mensagem, por exemplo) e com autoridades, quando a lei exigir. Guardamos os dados pelo tempo necessário para responder você e cumprir obrigações legais. Prazo de guarda das mensagens de contato: <span class={pendente}>[a definir]</span>
+        </p>
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">5. Seus direitos</h2>
+        <p class="mt-3">Pela LGPD (Lei 13.709/2018), você pode pedir:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>confirmação de que tratamos dados seus e acesso a eles;</li>
+          <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+          <li>anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desacordo com a lei;</li>
+          <li>portabilidade dos dados e informação sobre com quem os compartilhamos;</li>
+          <li>revogação do consentimento, quando ele for a base do tratamento.</li>
+        </ul>
+        <p class="mt-3">
+          Para exercer qualquer um desses direitos, escreva para <a class="font-semibold text-brand-700 underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>. Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).
+        </p>
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">6. Dados de clientes</h2>
+        <p class="mt-3">
+          Os dados que clientes fornecem para a prestação dos serviços contábeis são tratados conforme o contrato de prestação de serviços e as obrigações legais da atividade contábil. Esta política cobre apenas o uso deste site. Podemos atualizá-la, e a data da última atualização fica no início da página.
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>

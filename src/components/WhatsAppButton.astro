@@ -1,0 +1,15 @@
+---
+import { wa } from '../data/site';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const href = wa('Olá! Vim pelo site da JAD Compliance e gostaria de mais informações.');
+---
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  aria-label="Falar com a JAD Compliance no WhatsApp"
+  class="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-xl shadow-black/25 transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-950"
+>
+  <WhatsAppIcon class="h-7 w-7" />
+</a>

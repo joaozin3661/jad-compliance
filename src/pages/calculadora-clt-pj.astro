@@ -1,0 +1,334 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { HONORARIO_PADRAO, TABELAS } from '../data/tabelas-2026.ts';
+
+const honorarioPadrao = HONORARIO_PADRAO.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+const campo =
+  'w-full rounded-lg border border-silver bg-white px-3 py-2.5 text-navy-950 placeholder:text-navy-950/40 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-400/40';
+---
+<Layout
+  title="Calculadora CLT x PJ 2026 | JAD Compliance"
+  description="Compare quanto sobra no seu bolso como CLT, PJ no Simples Nacional ou MEI, com as tabelas de INSS e Imposto de Renda de 2026."
+>
+  <section class="bg-navy-950 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <p class="text-sm font-semibold uppercase tracking-[0.25em] text-brand-400">Ferramenta gratuita</p>
+      <h1 class="mt-3 text-3xl font-semibold leading-snug sm:text-4xl">Calculadora CLT x PJ</h1>
+      <p class="mt-4 max-w-2xl text-lg text-white/80">
+        Descubra quanto sobra no seu bolso em cada modelo de trabalho, com as regras de {TABELAS.ano}.
+        Preencha só o salário para começar.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-ice py-12">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[360px_1fr]">
+      <!-- Formulário -->
+      <form id="form" class="h-fit space-y-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 lg:sticky lg:top-28" novalidate>
+        <h2 class="text-xl font-semibold">Seus dados</h2>
+
+        <div>
+          <label for="salario" class="mb-1 block text-sm font-semibold">Salário bruto CLT (mensal)</label>
+          <input id="salario" class={campo} inputmode="decimal" placeholder="Ex.: 5.000,00" autocomplete="off" />
+        </div>
+
+        <div>
+          <label for="beneficios" class="mb-1 block text-sm font-semibold">Benefícios por mês (opcional)</label>
+          <input id="beneficios" class={campo} inputmode="decimal" placeholder="Vale-refeição, plano de saúde..." autocomplete="off" />
+          <p class="mt-1 text-xs text-navy-950/60">Soma do que a empresa paga além do salário.</p>
+        </div>
+
+        <div>
+          <label for="dependentes" class="mb-1 block text-sm font-semibold">Dependentes no Imposto de Renda</label>
+          <input id="dependentes" type="number" min="0" max="10" value="0" class={campo} />
+        </div>
+
+        <hr class="border-silver" />
+
+        <div>
+          <label for="valorPj" class="mb-1 block text-sm font-semibold">Quanto você cobraria como PJ (mensal)</label>
+          <input id="valorPj" class={campo} inputmode="decimal" placeholder="Padrão: o mesmo valor do salário" autocomplete="off" />
+        </div>
+
+        <div>
+          <label for="honorario" class="mb-1 block text-sm font-semibold">Honorário contábil mensal (Simples)</label>
+          <input id="honorario" class={campo} inputmode="decimal" value={honorarioPadrao} autocomplete="off" />
+          <p class="mt-1 text-xs text-navy-950/60">Valor ilustrativo. Ajuste para o que você paga ou pagaria.</p>
+        </div>
+
+        <div>
+          <label for="atividadeMei" class="mb-1 block text-sm font-semibold">Atividade (para o MEI)</label>
+          <select id="atividadeMei" class={campo}>
+            <option value="servicos">Prestação de serviços</option>
+            <option value="comercio">Comércio ou indústria</option>
+          </select>
+        </div>
+      </form>
+
+      <!-- Resultados -->
+      <div id="saida" aria-live="polite">
+        <div id="vazio" class="rounded-2xl border border-dashed border-silver bg-white p-10 text-center text-navy-950/60">
+          Informe o salário bruto para ver a comparação.
+        </div>
+        <div id="resultado" class="hidden space-y-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <details class="group rounded-2xl border border-silver p-6">
+        <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+          Como calculamos e o que não está incluído
+          <svg class="h-4 w-4 transition group-open:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
+        </summary>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-navy-950/75">
+          <li><strong>CLT:</strong> 11 salários, 1 mês de férias com adicional de 1/3 e 13º. O FGTS (8%) entra como patrimônio. Multa de 40%, aviso prévio e seguro-desemprego não entram.</li>
+          <li><strong>Imposto de Renda:</strong> usamos a tabela de {TABELAS.ano} com a redução da Lei 15.270/2025, escolhendo entre o desconto simplificado e as deduções legais, o que for melhor. O 13º segue a mesma regra do mês.</li>
+          <li><strong>PJ no Simples Nacional:</strong> assumimos faturamento igual em todos os meses. Comparamos pró-labore de 28% do faturamento (Fator R, Anexo III) com pró-labore de um salário mínimo (Anexo V) e mostramos o melhor. Os lucros restantes são distribuídos sem imposto.</li>
+          <li><strong>MEI:</strong> limite de R$ 81 mil por ano. Nem toda atividade pode ser MEI.</li>
+          <li><strong>Não incluído:</strong> Lucro Presumido, outros anexos do Simples (como advocacia e construção), ICMS e ISS fixos, planos de saúde pagos por conta própria, e o fato de que o PJ não recebe férias nem 13º: separe parte do líquido para isso.</li>
+        </ul>
+        <p class="mt-4 text-sm text-navy-950/75">
+          Fontes:
+          <a class="text-brand-700 underline" href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026" target="_blank" rel="noopener">Receita Federal (IR 2026)</a>,
+          <a class="text-brand-700 underline" href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal" target="_blank" rel="noopener">INSS (tabela 2026)</a> e
+          <a class="text-brand-700 underline" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener">Lei Complementar 123/2006</a>.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <script>
+    import {
+      calcClt,
+      calcSimples,
+      calcMei,
+      faturamentoEquivalenteSimples,
+      faturamentoEquivalenteMei,
+    } from '../lib/calc-clt-pj.ts';
+    import type { AtividadeMei } from '../lib/calc-clt-pj.ts';
+    import { TABELAS } from '../data/tabelas-2026.ts';
+    import { wa } from '../data/site.ts';
+
+    const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const salarioEl = el('salario');
+    const beneficiosEl = el('beneficios');
+    const dependentesEl = el('dependentes');
+    const valorPjEl = el('valorPj');
+    const honorarioEl = el('honorario');
+    const atividadeEl = document.getElementById('atividadeMei') as HTMLSelectElement;
+    const vazio = el('vazio');
+    const resultado = el('resultado');
+
+    const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    /** Aceita "5.000,50", "5000,50", "5000.50" e "R$ 5.000". */
+    function lerValor(texto: string): number {
+      let t = texto.replace(/[^\d.,]/g, '');
+      if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+      else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+      const n = parseFloat(t);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    type Linha = [rotulo: string, valor: number, sinal?: '+' | '-', destaque?: boolean];
+
+    function linhas(itens: Linha[]): string {
+      return `<dl class="mt-4 space-y-2 text-sm">${itens
+        .map(([rotulo, valor, sinal, destaque]) => {
+          const cls = destaque ? 'border-t border-silver pt-2 font-semibold' : 'text-navy-950/80';
+          const prefixo = sinal === '-' ? '− ' : sinal === '+' ? '+ ' : '';
+          return `<div class="flex justify-between gap-3 ${cls}"><dt>${rotulo}</dt><dd class="whitespace-nowrap">${prefixo}${brl(valor)}</dd></div>`;
+        })
+        .join('')}</dl>`;
+    }
+
+    function cartao(titulo: string, destaque: string, rotuloDestaque: string, corpo: string, vencedor: boolean): string {
+      const borda = vencedor ? 'ring-2 ring-brand-400' : 'ring-1 ring-black/5';
+      const selo = vencedor
+        ? '<span class="rounded-full bg-brand-400 px-3 py-1 text-xs font-bold text-navy-950">Maior valor</span>'
+        : '';
+      return `<article class="rounded-2xl bg-white p-6 shadow-sm ${borda}">
+        <div class="flex items-center justify-between gap-2"><h3 class="text-lg font-semibold">${titulo}</h3>${selo}</div>
+        <p class="mt-4 font-serif text-3xl font-semibold text-navy-950">${destaque}</p>
+        <p class="text-xs text-navy-950/60">${rotuloDestaque}</p>
+        ${corpo}
+      </article>`;
+    }
+
+    function aviso(texto: string): string {
+      return `<p class="mt-4 rounded-lg bg-ice p-3 text-sm text-navy-950/75">${texto}</p>`;
+    }
+
+    function render() {
+      const salario = lerValor(salarioEl.value);
+      if (salario < TABELAS.salarioMinimo) {
+        resultado.classList.add('hidden');
+        vazio.classList.remove('hidden');
+        vazio.textContent = salarioEl.value.trim()
+          ? `Informe um salário a partir de ${brl(TABELAS.salarioMinimo)} (salário mínimo de ${TABELAS.ano}).`
+          : 'Informe o salário bruto para ver a comparação.';
+        return;
+      }
+
+      const dependentes = Math.max(0, Math.min(10, Math.floor(Number(dependentesEl.value) || 0)));
+      const beneficios = lerValor(beneficiosEl.value);
+      const faturamento = lerValor(valorPjEl.value) || salario;
+      const honorario = lerValor(honorarioEl.value);
+      const atividade = atividadeEl.value as AtividadeMei;
+
+      const clt = calcClt(salario, dependentes, beneficios);
+      const simples = calcSimples(faturamento, honorario, dependentes);
+      const mei = calcMei(faturamento, atividade);
+
+      // Ranking pelo valor mensal que fica com a pessoa
+      const opcoes = [{ nome: 'CLT', valor: clt.pacoteMensal }];
+      if (simples) opcoes.push({ nome: 'PJ no Simples Nacional', valor: simples.escolhido.liquido });
+      if (mei) opcoes.push({ nome: 'MEI', valor: mei.liquido });
+      opcoes.sort((a, b) => b.valor - a.valor);
+      const melhor = opcoes[0];
+      const segundo = opcoes[1];
+
+      // Cartão CLT
+      const extrasMedios = clt.liquidoAnual / 12 - clt.mes.liquido;
+      const cltLinhas: Linha[] = [
+        ['Salário bruto', salario],
+        ['INSS', clt.mes.inss, '-'],
+        ['Imposto de Renda', clt.mes.irrf, '-'],
+        ['Salário líquido no mês', clt.mes.liquido, undefined, true],
+        ['13º e férias (média por mês)', extrasMedios, '+'],
+        ['FGTS depositado (média por mês)', clt.fgtsAnual / 12, '+'],
+      ];
+      if (beneficios > 0) cltLinhas.push(['Benefícios', beneficios, '+']);
+      const cartaoClt = cartao(
+        'CLT',
+        brl(clt.pacoteMensal),
+        'por mês, contando 13º, férias, FGTS e benefícios',
+        linhas(cltLinhas),
+        melhor.nome === 'CLT',
+      );
+
+      // Cartão Simples
+      let cartaoSimples: string;
+      if (simples) {
+        const s = simples.escolhido;
+        const sl: Linha[] = [
+          ['Faturamento', faturamento],
+          [`DAS (Anexo ${s.anexo})`, s.das, '-'],
+          ['INSS do pró-labore', s.inssProLabore, '-'],
+        ];
+        if (s.irrfProLabore > 0) sl.push(['IR do pró-labore', s.irrfProLabore, '-']);
+        sl.push(['Honorário contábil', s.honorario, '-']);
+        sl.push(['Líquido no seu bolso', s.liquido, undefined, true]);
+        let nota =
+          s.anexo === 'III'
+            ? `Pró-labore de ${brl(s.proLabore)} para atingir o Fator R (28%) e pagar pelo Anexo III.`
+            : `Pró-labore de um salário mínimo, pagando pelo Anexo V.`;
+        const alt = simples.alternativa;
+        if (alt) nota += ` A alternativa (Anexo ${alt.anexo}) deixaria ${brl(alt.liquido)}.`;
+        cartaoSimples = cartao(
+          'PJ no Simples Nacional',
+          brl(s.liquido),
+          'por mês, sem férias e 13º pagos',
+          linhas(sl) + aviso(nota),
+          melhor.nome === 'PJ no Simples Nacional',
+        );
+      } else {
+        cartaoSimples = cartao('PJ no Simples Nacional', '—', 'indisponível', aviso('O faturamento passa do limite anual do Simples Nacional (R$ 4,8 milhões).'), false);
+      }
+
+      // Cartão MEI
+      let cartaoMei: string;
+      if (mei) {
+        cartaoMei = cartao(
+          'MEI',
+          brl(mei.liquido),
+          'por mês, sem férias e 13º pagos',
+          linhas([
+            ['Faturamento', faturamento],
+            ['DAS-MEI (inclui INSS)', mei.das, '-'],
+            ['Líquido no seu bolso', mei.liquido, undefined, true],
+          ]) + aviso('Nem toda atividade pode ser MEI, e o limite é de R$ 81 mil por ano.'),
+          melhor.nome === 'MEI',
+        );
+      } else {
+        cartaoMei = cartao(
+          'MEI',
+          '—',
+          'indisponível',
+          aviso(`Com ${brl(faturamento * 12)} por ano, o faturamento passa do limite do MEI (${brl(TABELAS.mei.limiteAnual)}).`),
+          false,
+        );
+      }
+
+      // Faturamento equivalente
+      const eqSimples = faturamentoEquivalenteSimples(clt.pacoteMensal, honorario, dependentes);
+      const eqMei = faturamentoEquivalenteMei(clt.pacoteMensal, atividade);
+      let equivalencia = `Para ficar com o mesmo valor do CLT (${brl(clt.pacoteMensal)} por mês), `;
+      if (eqSimples) {
+        const pct = Math.round((eqSimples / salario - 1) * 100);
+        equivalencia += `no Simples Nacional você precisaria faturar cerca de <strong>${brl(eqSimples)}</strong> por mês`;
+        equivalencia += pct > 0 ? ` (${pct}% acima do salário CLT)` : '';
+        if (eqMei) equivalencia += `, ou <strong>${brl(eqMei)}</strong> como MEI`;
+        equivalencia += '.';
+      } else {
+        equivalencia += 'o faturamento necessário passa do limite do Simples Nacional.';
+      }
+
+      const diferenca = melhor.valor - segundo.valor;
+      const manchete =
+        opcoes.length === 1
+          ? `Como CLT, você fica com ${brl(melhor.valor)} por mês.`
+          : `Com esses números, <strong>${melhor.nome}</strong> deixa ${brl(diferenca)} a mais por mês do que ${segundo.nome}.`;
+
+      const mensagem = `Olá! Fiz a simulação CLT x PJ no site da JAD Compliance (salário CLT ${brl(salario)}, valor como PJ ${brl(faturamento)}) e gostaria de falar com um contador.`;
+      const dividendos =
+        faturamento > 50000
+          ? aviso('Com faturamento acima de R$ 50 mil por mês, a distribuição de lucros pode ter retenção de 10% de IR desde 2026. Converse com um contador.')
+          : '';
+
+      resultado.innerHTML = `
+        <div class="rounded-2xl bg-navy-950 p-6 text-white">
+          <p class="text-lg">${manchete}</p>
+          <p class="mt-3 text-sm text-white/80">${equivalencia}</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 2xl:grid-cols-3">${cartaoClt}${cartaoSimples}${cartaoMei}</div>
+        ${dividendos}
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+          <h3 class="text-lg font-semibold">Quer uma análise do seu caso?</h3>
+          <p class="mt-2 text-sm text-navy-950/70">Esta é uma estimativa. Um contador da JAD avalia o seu enquadramento, a atividade e os impostos reais.</p>
+          <a href="${wa(mensagem)}" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-400 px-6 py-3 font-semibold text-navy-950 transition hover:bg-navy-950 hover:text-white">
+            Falar com um contador
+          </a>
+        </div>
+        <p class="text-xs leading-relaxed text-navy-950/60">Valores estimados com as tabelas de ${TABELAS.ano}. Não substitui a análise de um contador e não constitui parecer fiscal.</p>`;
+
+      vazio.classList.add('hidden');
+      resultado.classList.remove('hidden');
+    }
+
+    // O valor como PJ acompanha o salário até a pessoa digitar outro.
+    let pjEditado = false;
+    valorPjEl.addEventListener('input', () => {
+      pjEditado = valorPjEl.value.trim() !== '';
+    });
+    salarioEl.addEventListener('input', () => {
+      if (!pjEditado) valorPjEl.value = salarioEl.value;
+    });
+
+    for (const campo of [salarioEl, beneficiosEl, dependentesEl, valorPjEl, honorarioEl, atividadeEl]) {
+      campo.addEventListener('input', render);
+      campo.addEventListener('change', render);
+    }
+    document.getElementById('form')?.addEventListener('submit', (e) => e.preventDefault());
+
+    // Permite abrir a página já preenchida: /calculadora-clt-pj?salario=5000
+    const salarioInicial = new URLSearchParams(location.search).get('salario');
+    if (salarioInicial) {
+      salarioEl.value = salarioInicial;
+      valorPjEl.value = salarioInicial;
+      render();
+    }
+  </script>
+</Layout>

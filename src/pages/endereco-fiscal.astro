@@ -1,0 +1,26 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+---
+<ServicePage
+  titulo="Endereço Fiscal"
+  lead="Um endereço comercial para registrar a sua empresa em Fortaleza ou em Teresina, oferecido pela própria JAD."
+  description="Endereço fiscal em Fortaleza/CE e Teresina/PI para registrar a sua empresa."
+  fatos={[
+    { rotulo: 'Serviço', valor: 'Próprio da JAD' },
+    { rotulo: 'Cidades', valor: 'Fortaleza/CE e Teresina/PI' },
+  ]}
+  blocos={[
+    {
+      titulo: 'Para quem é',
+      texto:
+        'Para quem vai abrir uma empresa, ou já tem uma, e precisa de um endereço comercial para o registro e para a documentação fiscal, sem manter um escritório físico.',
+    },
+    {
+      titulo: 'Como contratar',
+      texto:
+        'Chame a gente no WhatsApp, informe em qual cidade você precisa do endereço e receba as condições de contratação.',
+    },
+  ]}
+  valores="O valor e as condições do serviço são informados no atendimento. Chame no WhatsApp para receber uma proposta."
+  mensagem="Olá! Tenho interesse no serviço de endereço fiscal. Gostaria de saber as condições."
+/>

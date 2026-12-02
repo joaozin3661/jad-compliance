@@ -1,0 +1,164 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { TABELAS } from '../../data/tabelas-2026.ts';
+import { ANEXOS, brl, pct, descreverFaixa } from '../../data/simples-anexos.ts';
+
+export function getStaticPaths() {
+  return ANEXOS.map((a) => ({ params: { anexo: a.slug }, props: { anexo: a } }));
+}
+
+const { anexo } = Astro.props;
+const romano = ['I', 'II', 'III', 'IV', 'V'][anexo.numero - 1];
+
+// Exemplo de cálculo na 2ª faixa, com receita de R$ 300.000 em 12 meses.
+const rbt12 = 300_000;
+const faixaExemplo = anexo.tabela[1];
+const efetivaExemplo = (rbt12 * faixaExemplo.aliquota - faixaExemplo.deduzir) / rbt12;
+
+const campo =
+  'w-full rounded-lg border border-silver bg-white px-3 py-2.5 text-navy-950 placeholder:text-navy-950/40 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-400/40';
+---
+<Layout
+  title={`Anexo ${romano} do Simples Nacional (${anexo.atividade}) | JAD Compliance`}
+  description={`Tabela do Anexo ${romano} do Simples Nacional em ${TABELAS.ano}: faixas de receita, alíquotas, parcela a deduzir e como calcular a alíquota efetiva.`}
+>
+  <PageHero
+    eyebrow={`Simples Nacional · Anexo ${anexo.numero}`}
+    title={`Anexo ${romano} do Simples Nacional: ${anexo.atividade}`}
+    lead={anexo.resumo}
+  />
+
+  <section class="py-14">
+    <div class="mx-auto max-w-4xl space-y-14 px-4 sm:px-6">
+      <article>
+        <h2 class="text-2xl font-semibold">Quem se enquadra</h2>
+        <ul class="mt-4 space-y-3">
+          {anexo.quem.map((q) => (
+            <li class="flex gap-3 leading-relaxed text-navy-950/80">
+              <svg class="mt-1 h-5 w-5 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>
+              {q}
+            </li>
+          ))}
+        </ul>
+        {anexo.notas.map((n) => (
+          <p class="mt-4 rounded-xl bg-ice p-4 text-sm leading-relaxed text-navy-950/80">{n}</p>
+        ))}
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">Tabela de alíquotas {TABELAS.ano}</h2>
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-silver">
+          <table class="w-full min-w-[34rem] text-left text-sm">
+            <thead class="bg-navy-950 text-white">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Faixa</th>
+                <th class="px-4 py-3 font-semibold">Receita bruta em 12 meses</th>
+                <th class="px-4 py-3 font-semibold">Alíquota nominal</th>
+                <th class="px-4 py-3 font-semibold">Valor a deduzir</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-silver">
+              {anexo.tabela.map((f, i) => (
+                <tr class={i % 2 ? 'bg-ice' : 'bg-white'}>
+                  <td class="px-4 py-3 font-semibold">{i + 1}ª</td>
+                  <td class="px-4 py-3">{descreverFaixa(anexo.tabela, i)}</td>
+                  <td class="px-4 py-3">{pct(f.aliquota)}</td>
+                  <td class="px-4 py-3">{f.deduzir ? brl(f.deduzir) : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs text-navy-950/60">
+          Fonte: <a class="text-brand-700 underline" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener">Lei Complementar 123/2006</a>, com a redação da LC 155/2016. A receita considerada é a dos últimos 12 meses (RBT12).
+        </p>
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">Como calcular a alíquota efetiva</h2>
+        <p class="mt-4 leading-relaxed text-navy-950/80">
+          A alíquota nominal da tabela não é a que você paga. O valor do DAS usa a <strong>alíquota efetiva</strong>, calculada assim:
+        </p>
+        <p class="mt-4 rounded-xl bg-cream p-4 text-center font-semibold">
+          (RBT12 × alíquota nominal − valor a deduzir) ÷ RBT12
+        </p>
+        <p class="mt-4 leading-relaxed text-navy-950/80">
+          <strong>Exemplo:</strong> com receita de {brl(rbt12)} nos últimos 12 meses, a empresa está na 2ª faixa do Anexo {anexo.numero}.
+          A conta fica ({brl(rbt12)} × {pct(faixaExemplo.aliquota)} − {brl(faixaExemplo.deduzir)}) ÷ {brl(rbt12)} = <strong>{pct(efetivaExemplo)}</strong>.
+          Esse percentual é aplicado sobre o faturamento do mês para chegar ao DAS.
+        </p>
+      </article>
+
+      <article class="rounded-2xl bg-ice p-6 sm:p-8">
+        <h2 class="text-2xl font-semibold">Simule a sua alíquota efetiva</h2>
+        <p class="mt-2 text-sm text-navy-950/70">Informe a receita bruta acumulada nos últimos 12 meses.</p>
+        <form id="sim-form" class="mt-5 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end" novalidate>
+          <div>
+            <label for="rbt12" class="mb-1 block text-sm font-semibold">Receita dos últimos 12 meses (R$)</label>
+            <input id="rbt12" class={campo} inputmode="decimal" placeholder="Ex.: 300.000,00" autocomplete="off" />
+          </div>
+        </form>
+        <div id="sim-saida" class="mt-5 hidden rounded-xl bg-white p-5 text-sm leading-relaxed ring-1 ring-black/5"></div>
+      </article>
+
+      <article>
+        <h2 class="text-2xl font-semibold">Outros anexos</h2>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {ANEXOS.filter((a) => a.numero !== anexo.numero).map((a) => (
+            <li>
+              <a href={`/simples-nacional/${a.slug}`} class="block rounded-xl border border-silver p-4 transition hover:border-brand-500 hover:shadow-sm">
+                <span class="font-semibold">Anexo {a.numero}</span>
+                <span class="text-navy-950/70"> · {a.atividade}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm"><a href="/simples-nacional" class="font-semibold text-brand-700 underline">Voltar para o Simples Nacional</a></p>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Não sabe em qual anexo a sua empresa se enquadra?"
+    text="Um contador da JAD analisa o seu CNAE e o seu faturamento e indica o caminho mais vantajoso."
+    message={`Olá! Tenho dúvidas sobre o Anexo ${anexo.numero} do Simples Nacional e gostaria de falar com um contador.`}
+  />
+
+  <script define:vars={{ tabela: anexo.tabela, numero: anexo.numero, limite: TABELAS.simples.limiteAnual }} is:inline>
+    const campo = document.getElementById('rbt12');
+    const saida = document.getElementById('sim-saida');
+    const brl = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const pct = (n) => (n * 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+
+    function lerValor(texto) {
+      let t = texto.replace(/[^\d.,]/g, '');
+      if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+      else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+      const n = parseFloat(t);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function calcular() {
+      const rbt12 = lerValor(campo.value);
+      if (rbt12 <= 0) { saida.classList.add('hidden'); return; }
+      saida.classList.remove('hidden');
+      if (rbt12 > limite) {
+        saida.textContent = 'Essa receita passa do limite de ' + brl(limite) + ' por ano do Simples Nacional.';
+        return;
+      }
+      const i = tabela.findIndex((f) => rbt12 <= f.ate);
+      const f = tabela[i];
+      const efetiva = (rbt12 * f.aliquota - f.deduzir) / rbt12;
+      saida.innerHTML =
+        'Faixa <strong>' + (i + 1) + 'ª</strong> do Anexo ' + numero + ' (alíquota nominal de ' + pct(f.aliquota) + ').<br>' +
+        'Alíquota efetiva: <strong>' + pct(efetiva) + '</strong>.<br>' +
+        'Sobre um faturamento mensal de ' + brl(rbt12 / 12) + ', o DAS seria de aproximadamente <strong>' + brl((rbt12 / 12) * efetiva) + '</strong>.' +
+        '<br><span class="text-xs opacity-70">Estimativa. Não inclui o Fator R nem outras particularidades do seu caso.</span>';
+    }
+
+    campo.addEventListener('input', calcular);
+    document.getElementById('sim-form').addEventListener('submit', (e) => e.preventDefault());
+  </script>
+</Layout>

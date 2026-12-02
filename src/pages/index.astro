@@ -1,0 +1,217 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { wa } from '../data/site';
+
+const heroCta = wa('Olá! Vim pelo site da JAD Compliance e gostaria de falar com um contador.');
+const finalCta = wa('Olá! Quero conversar sobre a contabilidade da minha empresa.');
+
+const services = [
+  { title: 'Mentoring e Controller', text: 'Orientação para decidir melhor e informações gerenciais para acompanhar os resultados.', href: '/mentoring-e-controller' },
+  { title: 'Abertura de empresa', text: 'Cuidamos do processo do início ao fim para você abrir seu CNPJ com segurança.', href: '/abertura-de-empresa' },
+  { title: 'Migrar para MEI', text: 'Formalize-se como MEI ou entenda se é hora de migrar para outro regime.', href: '/migrar-para-mei' },
+  { title: 'Trocar de contabilidade', text: 'Insatisfeito com a atual? Fazemos a transição sem dor de cabeça.', href: '/trocar-de-contabilidade' },
+  { title: 'Simples Nacional', text: 'Entenda anexos, alíquotas e o enquadramento mais vantajoso para o seu negócio.', href: '/simples-nacional' },
+  { title: 'Certificado Digital', text: 'e-CPF e e-CNPJ para assinar documentos e acessar serviços do governo.', href: '/certificado-digital' },
+  { title: 'Endereço Fiscal', text: 'Um endereço comercial para registrar a sua empresa em Fortaleza ou Teresina.', href: '/endereco-fiscal' },
+];
+
+const audiences = [
+  { title: 'MEI', text: 'Para quem está começando ou quer regularizar o negócio sem complicação.' },
+  { title: 'Pequenas e médias empresas', text: 'Gestão contábil e fiscal para crescer com organização e dentro das regras.' },
+  { title: 'Profissionais liberais', text: 'Planejamento para quem atua como PJ e quer pagar o imposto certo.' },
+];
+
+const steps = [
+  { n: '1', title: 'Você fala com a gente', text: 'Chame no WhatsApp e conte rapidamente a situação do seu negócio.' },
+  { n: '2', title: 'Entendemos o seu cenário', text: 'Analisamos o enquadramento, as obrigações e o que pode ser melhorado.' },
+  { n: '3', title: 'Cuidamos do resto', text: 'Você foca em vender e atender; nós cuidamos da conformidade.' },
+];
+
+const faqs = [
+  { q: 'Vocês atendem presencialmente?', a: 'Nosso escritório fica em Fortaleza/CE e o atendimento é feito, em geral, de forma digital. Se você preferir um encontro presencial, é só avisar antes pelo WhatsApp para combinarmos.' },
+  { q: 'Posso trocar de contabilidade sem perder nada?', a: 'Sim. Cuidamos da transição e da organização dos documentos para que nada fique para trás.' },
+  { q: 'Como sei qual regime tributário é melhor para mim?', a: 'Depende do faturamento, da atividade e da folha. Use nossas calculadoras para uma estimativa e converse com um contador para uma análise completa.' },
+  { q: 'Quanto custa?', a: 'Os valores dependem do porte e da atividade da empresa. Chame no WhatsApp para receber uma proposta.' },
+];
+---
+<Layout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-navy-950 text-white">
+    <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-400/15 blur-3xl"></div>
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:py-28">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.25em] text-brand-400">Mentoring • Controller</p>
+        <h1 class="mt-4 text-4xl font-semibold leading-tight sm:text-5xl">
+          Contabilidade estratégica para o seu negócio crescer com segurança
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+          Compliance, gestão e conformidade para MEI, pequenas e médias empresas e profissionais liberais.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={heroCta} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-400 px-7 py-3.5 font-semibold text-navy-950 transition hover:bg-white">
+            <WhatsAppIcon class="h-5 w-5" /> Falar com um contador
+          </a>
+          <a href="/calculadora-clt-pj" class="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-3.5 font-semibold text-white transition hover:border-brand-400 hover:text-brand-400">
+            Calculadora CLT x PJ
+          </a>
+        </div>
+      </div>
+
+      <img
+        src="/equipe/equipe-hero.jpg"
+        alt="Simone e Ester, da equipe da JAD Compliance, lado a lado e sorrindo"
+        width="1400"
+        height="1120"
+        fetchpriority="high"
+        class="w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/10"
+      />
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section class="bg-ice py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-3xl font-semibold sm:text-4xl">Nossos serviços</h2>
+      <p class="mt-3 max-w-2xl text-navy-950/70">Tudo o que a sua empresa precisa, do primeiro CNPJ à rotina contábil.</p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => (
+          <a href={s.href} class="group rounded-2xl bg-white p-7 shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg">
+            <h3 class="text-xl font-semibold group-hover:text-brand-700">{s.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-navy-950/70">{s.text}</p>
+            <span class="mt-5 inline-block text-sm font-semibold text-brand-700">Saiba mais →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Mentoring e Controller -->
+  <section class="bg-cream py-20">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.25em] text-brand-700">Nosso diferencial</p>
+        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Contabilidade orientada à gestão</h2>
+        <p class="mt-4 max-w-xl leading-relaxed text-navy-950/80">
+          Além das obrigações contábeis e fiscais, ajudamos você a compreender as informações do negócio e a usá-las no planejamento. O mentoring orienta as decisões, e a controladoria organiza os números que as sustentam.
+        </p>
+        <a href="/mentoring-e-controller" class="mt-6 inline-flex rounded-full bg-navy-950 px-7 py-3.5 font-semibold text-white transition hover:bg-navy-800">
+          Conhecer Mentoring e Controller
+        </a>
+      </div>
+      <ul class="space-y-4">
+        {[
+          ['Mentoring', 'Diagnóstico, orientação estratégica, planejamento e acompanhamento.'],
+          ['Controller', 'Resultados, orçamento, indicadores e relatórios gerenciais.'],
+        ].map(([titulo, texto]) => (
+          <li class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="text-lg font-semibold">{titulo}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-950/70">{texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Para quem -->
+  <section class="py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-3xl font-semibold sm:text-4xl">Para quem é a JAD</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {audiences.map((a) => (
+          <div class="rounded-2xl border border-silver p-7">
+            <div class="mb-4 h-1 w-10 rounded bg-brand-400"></div>
+            <h3 class="text-xl font-semibold">{a.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-navy-950/70">{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipe -->
+  <section class="bg-ice py-20">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+      <img
+        src="/equipe/equipe-notebook.jpg"
+        alt="Simone e Ester, da equipe da JAD Compliance, atendendo juntas ao notebook"
+        width="1600"
+        height="1200"
+        loading="lazy"
+        class="w-full rounded-2xl shadow-lg"
+      />
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.25em] text-brand-700">Quem cuida do seu negócio</p>
+        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Proximidade no atendimento</h2>
+        <p class="mt-4 leading-relaxed text-navy-950/80">
+          Atenção às necessidades de cada cliente, considerando as particularidades, os desafios e os objetivos de cada negócio. Você fala com quem conhece o seu caso.
+        </p>
+        <a href="/sobre-nos" class="mt-6 inline-flex rounded-full bg-navy-950 px-7 py-3.5 font-semibold text-white transition hover:bg-navy-800">
+          Conheça a equipe
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="bg-navy-950 py-20 text-white">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-3xl font-semibold sm:text-4xl">Como funciona</h2>
+      <div class="mt-10 grid gap-8 md:grid-cols-3">
+        {steps.map((s) => (
+          <div>
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-400 font-serif text-xl font-semibold text-navy-950">{s.n}</span>
+            <h3 class="mt-5 text-xl font-semibold">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/75">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculadora -->
+  <section class="py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid items-center gap-8 rounded-3xl bg-ice p-8 sm:p-12 md:grid-cols-[1fr_auto]">
+        <div>
+          <h2 class="text-3xl font-semibold">CLT ou PJ: qual compensa mais?</h2>
+          <p class="mt-3 max-w-xl text-navy-950/70">
+            Compare o que sobra no seu bolso em cada modelo de trabalho. É uma estimativa gratuita, feita em poucos segundos.
+          </p>
+        </div>
+        <a href="/calculadora-clt-pj" class="inline-flex justify-center rounded-full bg-navy-950 px-7 py-3.5 font-semibold text-white transition hover:bg-navy-800">
+          Usar a calculadora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="pb-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="text-center text-3xl font-semibold sm:text-4xl">Perguntas frequentes</h2>
+      <div class="mt-10 divide-y divide-silver rounded-2xl border border-silver">
+        {faqs.map((f) => (
+          <details class="group p-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+              {f.q}
+              <svg class="h-4 w-4 shrink-0 transition group-open:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-navy-950/70">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="bg-gradient-to-br from-navy-950 to-navy-800 py-20 text-center text-white">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="text-3xl font-semibold sm:text-4xl">Vamos conversar sobre o seu negócio?</h2>
+      <p class="mt-4 text-white/80">Fale com a JAD Compliance e descubra como ter mais segurança e clareza na gestão da sua empresa.</p>
+      <a href={finalCta} target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-400 px-8 py-4 font-semibold text-navy-950 transition hover:bg-white">
+        <WhatsAppIcon class="h-5 w-5" /> Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+</Layout>

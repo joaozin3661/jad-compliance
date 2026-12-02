@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../data/site';
+
+// Quando as fotos chegarem, salve em public/equipe/ e informe o caminho em `foto`.
+const equipe = [
+  {
+    nome: 'Simone Brito Barros Soares',
+    cargo: 'Fundadora e Contadora Responsável',
+    texto:
+      'Responsável pela condução dos serviços contábeis, pelo atendimento técnico aos clientes e pela orientação contábil e fiscal da JAD Compliance.',
+    iniciais: 'SB',
+    link: SITE.linkedin,
+    foto: '/equipe/simone.jpg',
+  },
+  {
+    nome: 'Ester Brito Soares',
+    cargo: 'Coordenadora de Marketing e Estratégia',
+    texto:
+      'Responsável pelo posicionamento da marca, pela comunicação institucional, pelas estratégias de marketing e pelo desenvolvimento da presença digital da JAD Compliance.',
+    iniciais: 'EB',
+    link: SITE.linkedinEster,
+    foto: '/equipe/ester.jpg',
+  },
+];
+
+const diferenciais = [
+  {
+    titulo: 'Proximidade no atendimento',
+    texto: 'Atenção às necessidades de cada cliente, considerando as particularidades, os desafios e os objetivos de cada negócio.',
+  },
+  {
+    titulo: 'Contabilidade orientada à gestão',
+    texto: 'Além das obrigações contábeis e fiscais, ajudamos você a compreender as informações do negócio e a usá-las como apoio ao planejamento.',
+  },
+  {
+    titulo: 'Soluções alinhadas à realidade de cada cliente',
+    texto: 'Serviços definidos conforme o perfil, o porte, o momento e as necessidades da organização, evitando soluções padronizadas.',
+  },
+  {
+    titulo: 'Integração entre contabilidade e estratégia',
+    texto: 'Conectamos informações contábeis, acompanhamento fiscal, orientação gerencial e controladoria para oferecer uma visão mais ampla do negócio.',
+  },
+];
+---
+<Layout
+  title="Sobre nós | JAD Compliance"
+  description="Conheça a JAD Compliance: contabilidade estratégica, compliance e gestão em Fortaleza/CE, com mentoring e controladoria."
+>
+  <section class="bg-navy-950 text-white">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.25em] text-brand-400">Sobre nós</p>
+        <h1 class="mt-3 max-w-3xl text-3xl font-semibold leading-snug sm:text-4xl">Contabilidade que olha para a gestão do seu negócio</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">
+          A JAD Compliance une contabilidade, compliance e orientação gerencial para que empresários decidam com mais segurança.
+        </p>
+      </div>
+      <img
+        src="/equipe/equipe-dupla.jpg"
+        alt="Simone e Ester, da equipe da JAD Compliance, lado a lado no escritório"
+        width="1000"
+        height="1333"
+        class="mx-auto aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-[50%_40%] shadow-2xl ring-1 ring-white/10 lg:ml-auto lg:mr-0"
+      />
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-3xl font-semibold">Nossa equipe</h2>
+      <div class="mt-10 grid gap-8 md:grid-cols-2">
+        {equipe.map((p) => (
+          <article class="flex gap-5 rounded-2xl border border-silver p-6">
+            {p.foto ? (
+              <div class="h-28 w-28 shrink-0 overflow-hidden rounded-full bg-navy-950">
+                <img src={p.foto} alt={p.nome} width="640" height="800" loading="lazy" class="h-full w-full origin-[50%_30%] scale-[1.7] object-cover object-[50%_20%]" />
+              </div>
+            ) : (
+              <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-navy-950 font-serif text-2xl text-brand-400" aria-hidden="true">
+                {p.iniciais}
+              </div>
+            )}
+            <div>
+              <h3 class="text-xl font-semibold">{p.nome}</h3>
+              <p class="mt-1 text-sm font-semibold text-brand-700">{p.cargo}</p>
+              <p class="mt-3 text-sm leading-relaxed text-navy-950/75">{p.texto}</p>
+              {p.link && (
+                <a href={p.link} target="_blank" rel="noopener" class="mt-3 inline-block text-sm font-semibold text-brand-700 underline">LinkedIn</a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ice py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-3xl font-semibold">O que nos diferencia</h2>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        {diferenciais.map((d) => (
+          <article class="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-black/5">
+            <div class="mb-4 h-1 w-10 rounded bg-brand-400"></div>
+            <h3 class="text-lg font-semibold">{d.titulo}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-navy-950/70">{d.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 md:grid-cols-[1fr_auto]">
+      <div>
+        <h2 class="text-3xl font-semibold">Mentoring • Controller</h2>
+        <p class="mt-3 max-w-2xl leading-relaxed text-navy-950/75">
+          O nome da marca resume a proposta: orientação para desenvolver a gestão e controladoria para acompanhar os resultados. Veja como cada um funciona na prática.
+        </p>
+      </div>
+      <a href="/mentoring-e-controller" class="inline-flex justify-center rounded-full bg-navy-950 px-7 py-3.5 font-semibold text-white transition hover:bg-navy-800">
+        Conhecer o serviço
+      </a>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Quer conversar com a nossa equipe?"
+    text="Conte o momento da sua empresa e vamos encontrar a melhor solução."
+    message="Olá! Conheci a JAD Compliance pelo site e gostaria de conversar com a equipe."
+  />
+</Layout>

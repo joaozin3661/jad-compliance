@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE, wa, mapsUrl, enderecoCompleto } from '../data/site';
+
+const canais = [
+  { rotulo: 'E-mail', valor: SITE.email, href: `mailto:${SITE.email}` },
+  { rotulo: 'Instagram', valor: SITE.instagramHandle, href: SITE.instagram },
+  { rotulo: 'LinkedIn', valor: 'Simone Brito Barros', href: SITE.linkedin },
+  { rotulo: 'Linktree', valor: 'linktr.ee/JadCompliance', href: SITE.linktree },
+];
+---
+<Layout
+  title="Contato | JAD Compliance"
+  description="Fale com a JAD Compliance pelo WhatsApp, e-mail ou redes sociais. Atendimento das 9h às 17h, em Fortaleza/CE."
+>
+  <PageHero
+    eyebrow="Contato"
+    title="Fale com a JAD Compliance"
+    lead="O jeito mais rápido é pelo WhatsApp. Se preferir, escreva por e-mail ou nas redes sociais."
+  />
+
+  <section class="py-16">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
+      <div>
+        <a
+          href={wa('Olá! Vim pelo site da JAD Compliance e gostaria de falar com um contador.')}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-3 rounded-full bg-brand-400 px-8 py-4 text-lg font-semibold text-navy-950 transition hover:bg-navy-950 hover:text-white"
+        >
+          <WhatsAppIcon class="h-6 w-6" /> {SITE.whatsappDisplay}
+        </a>
+        <p class="mt-4 text-sm text-navy-950/70">{SITE.hours}.</p>
+
+        <ul class="mt-10 divide-y divide-silver rounded-2xl border border-silver">
+          {canais.map((c) => (
+            <li class="flex items-center justify-between gap-4 p-4">
+              <span class="text-sm font-semibold text-navy-950/70">{c.rotulo}</span>
+              <a href={c.href} target={c.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener" class="font-semibold text-brand-700 hover:underline">{c.valor}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rounded-2xl bg-cream p-8">
+        <h2 class="text-2xl font-semibold">Onde estamos</h2>
+        <address class="mt-4 not-italic leading-relaxed text-navy-950/85">
+          {SITE.street}<br />
+          {SITE.district}, {SITE.cityName}/{SITE.state}<br />
+          CEP {SITE.zip}
+        </address>
+        <p class="mt-4 text-sm leading-relaxed text-navy-950/75">{SITE.presencial} Avise antes pelo WhatsApp para combinarmos o horário.</p>
+        <a href={mapsUrl} target="_blank" rel="noopener" aria-label={`Ver ${enderecoCompleto} no mapa`} class="mt-6 inline-flex rounded-full bg-navy-950 px-6 py-3 font-semibold text-white transition hover:bg-navy-800">
+          Ver no mapa
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Layout title="Página em construção | JAD Compliance" description="Esta página ainda está em construção.">
+  <PageHero
+    eyebrow="Em construção"
+    title="Esta página ainda está sendo preparada"
+    lead="O site da JAD Compliance está sendo montado aos poucos. Enquanto isso, você pode voltar ao início ou falar direto com a gente."
+  />
+  <section class="py-16">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <a href="/" class="inline-flex rounded-full bg-navy-950 px-7 py-3.5 font-semibold text-white transition hover:bg-navy-800">
+        Voltar ao início
+      </a>
+    </div>
+  </section>
+  <CtaBand
+    title="Precisa de algo agora?"
+    text="Chame no WhatsApp e a equipe responde o quanto antes."
+    message="Olá! Estava navegando no site da JAD Compliance e gostaria de falar com a equipe."
+  />
+</Layout>

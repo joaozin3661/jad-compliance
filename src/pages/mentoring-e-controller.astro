@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const mentoring = [
+  { titulo: 'Diagnóstico', texto: 'Compreensão do momento atual da empresa, dos desafios e dos objetivos do gestor.' },
+  { titulo: 'Orientação estratégica', texto: 'Conversas periódicas para analisar problemas, esclarecer dúvidas e avaliar alternativas.' },
+  { titulo: 'Planejamento', texto: 'Definição de prioridades, metas e ações para melhorar a organização e os resultados.' },
+  { titulo: 'Acompanhamento', texto: 'Revisão das ações definidas e orientação sobre os próximos passos.' },
+];
+
+const controller = [
+  { titulo: 'Análise de resultados', texto: 'Acompanhamento de receitas, despesas, custos e margens.' },
+  { titulo: 'Planejamento orçamentário', texto: 'Elaboração e monitoramento de orçamentos e projeções financeiras.' },
+  { titulo: 'Indicadores de desempenho', texto: 'Definição e acompanhamento de métricas relevantes para o negócio.' },
+  { titulo: 'Análise de desvios', texto: 'Identificação de diferenças entre o planejado e o realizado, com apoio à definição de medidas corretivas.' },
+  { titulo: 'Relatórios gerenciais', texto: 'Organização de informações para fundamentar decisões.' },
+];
+---
+<Layout
+  title="Mentoring e Controller | JAD Compliance"
+  description="Mentoring empresarial e controladoria: orientação para decidir melhor e informações gerenciais para acompanhar o desempenho do seu negócio."
+>
+  <PageHero
+    eyebrow="Mentoring • Controller"
+    title="Orientação para decidir e informação para acompanhar"
+    lead="Dois serviços complementares: o mentoring desenvolve a gestão do negócio, e a controladoria organiza os números que sustentam as decisões."
+  />
+
+  <section class="pt-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <img
+        src="/equipe/equipe-orientacao.jpg"
+        alt="Ester e Simone diante do notebook, no escritório da JAD Compliance"
+        width="1600"
+        height="1200"
+        class="aspect-[16/8] w-full rounded-2xl object-cover object-[50%_30%] shadow-lg"
+      />
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
+      <article>
+        <p class="text-sm font-semibold uppercase tracking-widest text-brand-700">Mentoring</p>
+        <h2 class="mt-2 text-2xl font-semibold sm:text-3xl">Mentoring empresarial</h2>
+        <p class="mt-4 leading-relaxed text-navy-950/75">
+          Um acompanhamento orientativo voltado a empresários e gestores que precisam tomar decisões, organizar processos ou desenvolver a gestão do negócio.
+        </p>
+        <ol class="mt-6 space-y-4">
+          {mentoring.map((m, i) => (
+            <li class="flex gap-4">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-400 font-serif font-semibold text-navy-950">{i + 1}</span>
+              <div>
+                <h3 class="font-sans text-lg font-semibold">{m.titulo}</h3>
+                <p class="text-sm leading-relaxed text-navy-950/70">{m.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-6 rounded-xl bg-ice p-4 text-sm leading-relaxed">
+          <strong>O que você ganha:</strong> mais clareza para tomar decisões, identificar prioridades e conduzir o negócio com planejamento.
+        </p>
+      </article>
+
+      <article>
+        <p class="text-sm font-semibold uppercase tracking-widest text-brand-700">Controller</p>
+        <h2 class="mt-2 text-2xl font-semibold sm:text-3xl">Controladoria empresarial</h2>
+        <p class="mt-4 leading-relaxed text-navy-950/75">
+          Acompanhamento e análise das informações gerenciais da empresa, para que os responsáveis compreendam os resultados e planejem melhor suas atividades. Na prática, o serviço pode envolver:
+        </p>
+        <ul class="mt-6 space-y-4">
+          {controller.map((c) => (
+            <li class="flex gap-4">
+              <svg class="mt-1 h-5 w-5 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>
+              <div>
+                <h3 class="font-sans text-lg font-semibold">{c.titulo}</h3>
+                <p class="text-sm leading-relaxed text-navy-950/70">{c.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 rounded-xl bg-ice p-4 text-sm leading-relaxed">
+          <strong>O que você ganha:</strong> uma visão mais clara do desempenho da empresa, maior controle sobre os recursos e informações mais úteis para decidir os próximos passos.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bg-cream py-12">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <h2 class="text-2xl font-semibold">Qual a diferença entre os dois?</h2>
+      <p class="mt-4 leading-relaxed text-navy-950/80">
+        O mentoring se concentra na <strong>orientação e no desenvolvimento da gestão</strong>. A controladoria trabalha com <strong>informações, indicadores, análises e controles</strong> para apoiar as decisões. Juntos, ligam a estratégia aos números da empresa.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Quer entender como isso se aplica ao seu negócio?"
+    text="Conte a situação da sua empresa e a gente indica o melhor caminho."
+    message="Olá! Tenho interesse em Mentoring e Controller para a minha empresa."
+  />
+</Layout>

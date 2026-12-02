@@ -1,0 +1,60 @@
+---
+import { SITE, services, wa, mapsUrl, enderecoCompleto } from '../data/site';
+import Logo from './Logo.astro';
+
+const link = 'hover:text-brand-400';
+const titulo = 'font-sans text-sm font-semibold uppercase tracking-wider text-white';
+---
+<footer class="bg-navy-950 text-white/80">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <Logo class="h-24 w-auto" />
+      <p class="mt-4 text-sm leading-relaxed text-white/70">
+        Contabilidade estratégica, compliance e gestão para dar mais segurança ao seu negócio.
+      </p>
+    </div>
+
+    <div>
+      <h3 class={titulo}>Serviços</h3>
+      <ul class="mt-4 space-y-2 text-sm">
+        {services.map((s) => <li><a href={s.href} class={link}>{s.label}</a></li>)}
+        <li><a href="/simples-nacional" class={link}>Simples Nacional</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class={titulo}>Institucional</h3>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a href="/sobre-nos" class={link}>Sobre nós</a></li>
+        <li><a href="/planos" class={link}>Planos</a></li>
+        <li><a href="/calculadora-clt-pj" class={link}>Calculadora CLT x PJ</a></li>
+        <li><a href="/contato" class={link}>Contato</a></li>
+        <li><a href="/politica-de-privacidade" class={link}>Política de Privacidade</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class={titulo}>Contato</h3>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a href={wa('Olá! Vim pelo site da JAD Compliance.')} target="_blank" rel="noopener" class={link}>WhatsApp {SITE.whatsappDisplay}</a></li>
+        <li><a href={`mailto:${SITE.email}`} class={link}>{SITE.email}</a></li>
+        <li><a href={SITE.instagram} target="_blank" rel="noopener" class={link}>Instagram {SITE.instagramHandle}</a></li>
+        <li><a href={SITE.linkedin} target="_blank" rel="noopener" class={link}>LinkedIn</a></li>
+        <li><a href={SITE.linktree} target="_blank" rel="noopener" class={link}>Linktree</a></li>
+        <li class="pt-2 text-white/70">{SITE.hours}</li>
+        <li class="text-white/70">
+          <a href={mapsUrl} target="_blank" rel="noopener" class={link}>{enderecoCompleto}</a>
+          <span class="mt-1 block text-xs text-white/55">{SITE.presencial}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="mx-auto max-w-6xl space-y-1 px-4 py-5 text-xs text-white/60 sm:px-6">
+      <p>© {new Date().getFullYear()} {SITE.name}. Todos os direitos reservados.</p>
+      <p>{SITE.legalName.toUpperCase()} · CNPJ {SITE.cnpj}</p>
+      <p>Contadora responsável: {SITE.accountant} · {SITE.crc}</p>
+    </div>
+  </div>
+</footer>
